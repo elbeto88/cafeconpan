@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Aroma Café - Tienda Online</title>
+    <style>
+        :root {
+            --cafe-oscuro: #4B3621;
+            --cafe-medio: #8B5A2B;
+            --crema: #F5E6D3;
+            --dorado: #D4AF37;
+            --blanco: #FFFFFF;
+            --rojo: #E74C3C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--crema);
+            color: var(--cafe-oscuro);
+            padding-bottom: 50px;
+        }
+
+        /* TOP BAR */
+        .top-bar {
+            background-color: var(--cafe-oscuro);
+            color: var(--dorado);
+            text-align: center;
+            padding: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* NAVBAR */
+        nav {
+            background-color: var(--blanco);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--cafe-oscuro);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--cafe-medio);
+            margin: 0 15px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--dorado);
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-bar {
+            padding: 8px 15px;
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            font-size: 14px;
+            width: 200px;
+        }
+
+        .cart-container {
+            position: relative;
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: var(--rojo);
+            color: white;
+            font-size: 10px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        /* LAYOUT */
+        .container {
+            display: flex;
+            padding: 20px 40px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 220px;
+            background: var(--blanco);
+            padding: 20px;
+            border-radius: 8px;
+            height: fit-content;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            margin-right: 20px;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 15px;
+            color: var(--cafe-medio);
+            border-bottom: 2px solid var(--crema);
+            padding-bottom: 5px;
+            font-size: 16px;
+        }
+
+        .filter-group {
+            margin-bottom: 20px;
+        }
+
+        .filter-group label {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+        }
+
+        .filter-group input {
+            margin-right: 8px;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            flex: 1;
+        }
+
+        .hero-banner {
+            background: url('https://images.unsplash.com/photo-1453614512568-c4024d13c247?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover;
+            height: 250px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--blanco);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.4);
+            border-radius: 12px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+        }
+
+        .hero-banner h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero-banner p {
+            margin-bottom: 15px;
+        }
+
+        .hero-btn {
+            padding: 12px 30px;
+            background: var(--dorado);
+            color: var(--cafe-oscuro);
+            border: none;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title h3 {
+            font-size: 22px;
+            color: var(--cafe-oscuro);
+        }
+
+        .sort-dropdown {
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        /* PRODUCTS */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .product-card {
+            background: var(--blanco);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            border: 1px solid #eee;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-img-wrapper {
+            position: relative;
+            height: 180px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+        }
+
+        .quick-view-btn {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.9);
+            color: var(--cafe-oscuro);
+            padding: 8px 20px;
+            border: none;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: bottom 0.3s;
+            width: 80%;
+            text-align: center;
+        }
+
+        .product-card:hover .quick-view-btn {
+            bottom: 15px;
+            border-radius: 20px;
+        }
+
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.8);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        .wishlist-btn:hover {
+            background: white;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-category {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: var(--cafe-medio);
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .product-info h4 {
+            font-size: 16px;
+            margin-bottom: 8px;
+            color: var(--cafe-oscuro);
+        }
+
+        .rating {
+            color: var(--dorado);
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .rating span {
+            color: #777;
+            margin-left: 5px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--cafe-oscuro);
+        }
+
+        .add-to-cart-btn {
+            background: var(--cafe-oscuro);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .add-to-cart-btn:hover {
+            background: var(--cafe-medio);
+        }
+
+        /* MODAL QUICK VIEW */
+        .qv-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .qv-card {
+            background: white;
+            width: 90%;
+            max-width: 700px;
+            display: flex;
+            border-radius: 10px;
+            overflow: hidden;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .qv-image {
+            width: 50%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .qv-content {
+            padding: 30px;
+            width: 50%;
+        }
+
+        .qv-close {
+            background: none;
+            border: none;
+            font-size: 20px;
+            float: right;
+            cursor: pointer;
+            color: #888;
+        }
+
+        .qv-content h2 { margin-bottom: 10px; }
+        .qv-content p { margin-bottom: 20px; color: #555; line-height: 1.5; }
+        .qv-price { font-size: 24px; font-weight: bold; margin-bottom: 20px; display: block;}
+
+        /* TOAST NOTIFICATION */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--cafe-oscuro);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transform: translateX(-150%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1100;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        /* MODAL RESULTADO UX */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-card {
+            background: var(--blanco);
+            padding: 50px 40px;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            transform: scale(0.8);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal-overlay.active .modal-card {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+
+        .modal-card h2 {
+            color: var(--cafe-oscuro);
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        .modal-card p {
+            color: var(--cafe-medio);
+            margin-bottom: 30px;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        .modal-card button {
+            padding: 12px 30px;
+            background: var(--cafe-oscuro);
+            color: var(--blanco);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .modal-card button:hover {
+            background: var(--cafe-medio);
+        }
+
+        /* WIDGET TIEMPO (Oculto para no despertar sospechas) */
+        .ux-timer {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--dorado);
+            color: var(--cafe-oscuro);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 13px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            display: none; 
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--cafe-oscuro);
+            color: var(--crema);
+            padding: 40px;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .newsletter input {
+            padding: 10px;
+            border-radius: 4px 0 0 4px;
+            border: none;
+            width: 250px;
+        }
+        
+        .newsletter button {
+            padding: 10px 20px;
+            background: var(--dorado);
+            color: var(--cafe-oscuro);
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        🚚 ¡Envío GRATIS en pedidos superiores a $30! - Usa el código AROMA10
+    </div>
+
+    <nav>
+        <div class="nav-logo">☕ Dulce Aroma</div>
+        <div class="nav-links">
+            <a href="#">Inicio</a>
+            <a href="#">Cafés</a>
+            <a href="#">Postres</a>
+            <a href="#">Ofertas</a>
+            <a href="#">Contacto</a>
+        </div>
+        <div class="nav-icons">
+            <input type="text" id="searchInput" class="search-bar" placeholder="Buscar productos...">
+            <div class="cart-container" id="cartIcon">
+                🛒
+                <span class="cart-badge" id="cartBadge">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar">
+            <h3>Categorías</h3>
+            <div class="filter-group">
+                <label><input type="checkbox" class="filter-checkbox"> Café de Grano (12)</label>
+                <label><input type="checkbox" class="filter-checkbox"> Café Molido (8)</label>
+                <label><input type="checkbox" class="filter-checkbox"> Postres Fríos (5)</label>
+                <label><input type="checkbox" class="filter-checkbox"> Postres Calientes (7)</label>
+            </div>
+            <h3>Rango de Precio</h3>
+            <div class="filter-group">
+                <label><input type="radio" name="price" class="filter-checkbox"> $5 - $15</label>
+                <label><input type="radio" name="price" class="filter-checkbox"> $15 - $30</label>
+                <label><input type="radio" name="price" class="filter-checkbox"> $30 - $50</label>
+            </div>
+            <h3>Valoración</h3>
+            <div class="filter-group">
+                <label><input type="checkbox" class="filter-checkbox"> ⭐⭐⭐⭐⭐ (4.5+)</label>
+                <label><input type="checkbox" class="filter-checkbox"> ⭐⭐⭐⭐ (4.0+)</label>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="hero-banner">
+                <div class="hero-content">
+                    <h2>La hora del café</h2>
+                    <p>Descubre nuevos sabores de temporada. Otoño 2023.</p>
+                    <button class="hero-btn" id="heroBtn">Comprar Novedades</button>
+                </div>
+            </div>
+
+            <div class="section-title">
+                <h3>Productos Destacados</h3>
+                <select class="sort-dropdown">
+                    <option>Ordenar por: Relevancia</option>
+                    <option>Precio: Menor a Mayor</option>
+                    <option>Precio: Mayor a Menor</option>
+                    <option>Mejor Valorados</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="productGrid">
+                <!-- JS llena esto -->
+            </div>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <h3>Suscríbete a nuestro Newsletter</h3>
+        <p style="margin: 10px 0 20px;">Recibe un 10% de descuento en tu primera compra.</p>
+        <div class="newsletter">
+            <input type="email" placeholder="tu@correo.com">
+            <button>Suscribirme</button>
+        </div>
+        <p style="margin-top: 30px; font-size: 12px; opacity: 0.7;">© 2023 Dulce Aroma Café. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- TOAST -->
+    <div class="toast" id="toast">✓ Producto añadido al carrito</div>
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="qv-overlay" id="qvOverlay">
+        <div class="qv-card">
+            <img src="" alt="Product" class="qv-image" id="qvImage">
+            <div class="qv-content">
+                <button class="qv-close" onclick="closeQuickView()">✕</button>
+                <div class="product-category" id="qvCategory">Categoría</div>
+                <h2 id="qvName">Nombre del producto</h2>
+                <div class="rating" id="qvRating">⭐⭐⭐⭐⭐</div>
+                <span class="qv-price" id="qvPrice">$0.00</span>
+                <p id="qvDesc">Descripción detallada del producto. Un café excepcional con notas de chocolate y caramelo, tostado artesanalmente en pequeños lotes para garantizar su frescura y sabor intenso.</p>
+                <button class="hero-btn" style="width: 100%; border-radius: 8px; padding: 15px;" onclick="addToCart()">Añadir al Carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TIMER (Oculto) -->
+    <div class="ux-timer" id="uxTimer">60s</div>
+
+    <!-- RESULT MODAL -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal-card">
+            <div class="modal-icon" id="modalIcon">🔍</div>
+            <h2 id="modalTitle">Analizando...</h2>
+            <p id="modalText">Espera un momento.</p>
+            <button onclick="location.reload()">Volver a intentar</button>
+        </div>
+    </div>
+
+    <script>
+        // --- ESTADO UX ---
+        let searchUsed = false;
+        let filtersUsed = 0;
+        let totalHoverTime = 0;
+        let hoverCount = 0;
+        let heroClicks = 0;
+        let cartClicks = 0;
+        let quickViews = 0;
+        let wishlists = 0;
+        let scrollSpeed = 0;
+        let lastScrollTop = 0;
+        let testActive = true;
+        let timeLeft = 60;
+
+        // --- DATOS DE PRODUCTOS ---
+        const products = [
+            { name: "Café Colombiano Suave", price: 15.00, img: "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", cat: "Café Molido", rating: 5, desc: "Notas de chocolate y caramelo. Tueste medio." },
+            { name: "Cheesecake de Fresa", price: 25.00, img: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", cat: "Postres Fríos", rating: 5, desc: "Base crujiente con crema de queso y fresas naturales." },
+            { name: "Croissant de Mantequilla", price: 8.00, img: "https://images.unsplash.com/photo-1555507036-ab1f40486037?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", cat: "Postres Calientes", rating: 4, desc: "Hojaldre artesanal hecho con mantequilla francesa." },
+            { name: "Café Espresso Oscuro", price: 12.00, img: "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", cat: "Café de Grano", rating: 4, desc: "Tueste oscuro intenso, ideal para máquinas espresso." },
+            { name: "Muffin de Arándanos", price: 10.00, img: "https://images.unsplash.com/photo-1607958996333-41aef7caefaa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", cat: "Postres Calientes", rating: 5, desc: "Esponjoso muffin relleno de arándanos frescos." },
+            { name: "Capuchino con Canela", price: 18.00, img: "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", cat: "Café Molido", rating: 5, desc: "Mezcla suave con un toque de canela molida." },
+            { name: "Tarta de Chocolate", price: 30.00, img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", cat: "Postres Fríos", rating: 5, desc: "Triple capa de chocolate belga, suave y decadente." },
+            { name: "Galletas de Avena", price: 9.00, img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80", cat: "Postres Calientes", rating: 4, desc: "Galletas saludables con avena y chips de chocolate." }
+        ];
+
+        // --- GENERAR GRID ---
+        const grid = document.getElementById('productGrid');
+        products.forEach((p, index) => {
+            let starsHtml = "";
+            for(let i=0; i<5; i++) {
+                starsHtml += i < p.rating ? "⭐" : "☆";
+            }
+            
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.innerHTML = `
+                <div class="product-img-wrapper" onclick="openQuickView(${index})">
+                    <img src="${p.img}" alt="${p.name}" class="product-image" data-index="${index}">
+                    <div class="quick-view-btn">Vista Rápida</div>
+                </div>
+                <button class="wishlist-btn" onclick="toggleWishlist(this)">🤍</button>
+                <div class="product-info">
+                    <div class="product-category">${p.cat}</div>
+                    <h4>${p.name}</h4>
+                    <div class="rating">${starsHtml} <span>(${p.rating}.0)</span></div>
+                    <div class="price-row">
+                        <span class="price">$${p.price.toFixed(2)}</span>
+                        <button class="add-to-cart-btn" onclick="addToCart(this)">+ Carrito</button>
+                    </div>
+                </div>
+            `;
+            grid.appendChild(card);
+        });
+
+        // --- INTERACCIONES UI ---
+        let cartCount = 0;
+        function addToCart(btn) {
+            if (testActive) cartClicks++;
+            cartCount++;
+            document.getElementById('cartBadge').innerText = cartCount;
+            
+            // Toast
+            const toast = document.getElementById('toast');
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        function toggleWishlist(btn) {
+            if (testActive) wishlists++;
+            if (btn.innerText === '🤍') {
+                btn.innerText = '❤️';
+                btn.style.color = 'red';
+            } else {
+                btn.innerText = '🤍';
+                btn.style.color = 'black';
+            }
+        }
+
+        function openQuickView(index) {
+            if (testActive) quickViews++;
+            const p = products[index];
+            document.getElementById('qvImage').src = p.img;
+            document.getElementById('qvName').innerText = p.name;
+            document.getElementById('qvPrice').innerText = `$${p.price.toFixed(2)}`;
+            document.getElementById('qvDesc').innerText = p.desc;
+            document.getElementById('qvOverlay').style.display = 'flex';
+        }
+
+        function closeQuickView() {
+            document.getElementById('qvOverlay').style.display = 'none';
+        }
+
+        // --- TRACKING UX ---
+        document.getElementById('searchInput').addEventListener('input', () => {
+            if (testActive) searchUsed = true;
+        });
+
+        document.querySelectorAll('.filter-checkbox').forEach(filter => {
+            filter.addEventListener('change', () => {
+                if (testActive && filter.checked) filtersUsed++;
+            });
+        });
+
+        document.getElementById('heroBtn').addEventListener('click', () => {
+            if (testActive) heroClicks++;
+        });
+
+        // Hover tracking
+        let hoverStartTime = 0;
+        document.querySelectorAll('.product-img-wrapper').forEach(img => {
+            img.addEventListener('mouseenter', () => {
+                if (testActive) {
+                    hoverStartTime = Date.now();
+                    hoverCount++;
+                }
+            });
+            img.addEventListener('mouseleave', () => {
+                if (testActive && hoverStartTime > 0) {
+                    totalHoverTime += (Date.now() - hoverStartTime);
+                    hoverStartTime = 0;
+                }
+            });
+        });
+
+        // Scroll tracking
+        window.addEventListener('scroll', () => {
+            if (testActive) {
+                let st = window.pageYOffset || document.documentElement.scrollTop;
+                if (st > lastScrollTop) {
+                    scrollSpeed += (st - lastScrollTop);
+                }
+                lastScrollTop = st <= 0 ? 0 : st;
+            }
+        });
+
+        // --- TEMPORIZADOR ---
+        const timerInterval = setInterval(() => {
+            timeLeft--;
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                testActive = false;
+                closeQuickView(); // Cerrar por si está abierto
+                evaluateUser();
+            }
+        }, 1000);
+
+        // --- SISTEMA DE PUNTOS (SCORING UX) ---
+        function evaluateUser() {
+            let scoreImpulsive = 0;
+            let scoreMeticulous = 0;
+            let scoreLost = 0;
+
+            // 1. Acciones de Investigación (Meticuloso)
+            if (searchUsed) scoreMeticulous += 5;
+            scoreMeticulous += (filtersUsed * 3); // 3 puntos por cada filtro
+            scoreMeticulous += (quickViews * 5); // 5 puntos por abrir detalles (clave)
+            if (totalHoverTime > 5000) scoreMeticulous += 3; // Si se paró a "leer" más de 5s
+
+            // 2. Acciones Impulsivas (Impulsivo)
+            scoreImpulsive += (heroClicks * 4); // 4 puntos por caer en el banner
+            if (quickViews === 0) {
+                scoreImpulsive += (cartClicks * 4); // 4 puntos por comprar SIN ver detalles
+            } else {
+                scoreImpulsive += (cartClicks * 1); // 1 punto si compró después de ver detalles
+            }
+            if (hoverCount > 4 && totalHoverTime < 3000) scoreImpulsive += 3; // Scaneo rápido visual
+
+            // 3. Inacción / Falta de objetivo (Perdido)
+            if (cartClicks === 0 && quickViews === 0 && searchUsed === false && filtersUsed === 0 && wishlists === 0) {
+                scoreLost += 10; // Si no hizo NADA productivo
+            }
+            if (scrollSpeed > 2000 && cartClicks === 0 && quickViews === 0) {
+                scoreLost += 5; // Mucho scroll sin meta
+            }
+
+            // Determinar ganador
+            let maxScore = Math.max(scoreImpulsive, scoreMeticulous, scoreLost);
+            let profile = "El Visitante Casual";
+            let icon = "☕";
+            let text = "Estás dando un vistazo rápido, tal vez marcaste algún favorito, pero sin mucha intención de compra inmediata.";
+
+            // Evaluar ganador (requiere al menos 1 punto para no dar falso positivo)
+            if (scoreImpulsive === maxScore && scoreImpulsive > 0) {
+                profile = "El Comprador Impulsivo";
+                icon = "🛒";
+                text = "¡Te dejas llevar por las emociones visuales! Añadiste productos al carrito o hiciste clic en el banner grande sin detenerte a leer los detalles. Buscas gratificación instantánea.";
+            } else if (scoreMeticulous === maxScore && scoreMeticulous > 0) {
+                profile = "El Investigador Meticuloso";
+                icon = "🕵️‍♂️";
+                text = "Analizas antes de actuar. Usaste la búsqueda, los filtros o abriste la 'Vista Rápida' para leer los detalles. Toma decisiones informadas y necesitas información clara.";
+            } else if (scoreLost === maxScore && scoreLost > 0) {
+                profile = "El Usuario Perdido";
+                icon = "😵‍💫";
+                text = "Navegaste sin un objetivo claro. Mucho scroll o movimiento del ratón, pero sin interactuar con productos, ni usar filtros. Quizás la cantidad de opciones te abrumó.";
+            }
+
+            // Mostrar Modal
+            document.getElementById('modalIcon').innerText = icon;
+            document.getElementById('modalTitle').innerText = `Tu Perfil UX es: ${profile}`;
+            document.getElementById('modalText').innerText = text;
+            document.getElementById('resultModal').classList.add('active');
+            
+            // REPORTE PARA EL PROFESOR (Consola F12)
+            console.log("----- REPORTE DE UX (Sistema de Puntos) -----");
+            console.log("🎯 Puntos Impulsivo:", scoreImpulsive);
+            console.log("🔍 Puntos Meticuloso:", scoreMeticulous);
+            console.log("😵‍💫 Puntos Perdido:", scoreLost);
+            console.log("--- Detalle de métricas ---");
+            console.log("Búsqueda usada:", searchUsed);
+            console.log("Filtros usados:", filtersUsed);
+            console.log("Vistas Rápidas abiertas:", quickViews);
+            console.log("Favoritos marcados:", wishlists);
+            console.log("Tiempo total en hover (ms):", totalHoverTime);
+            console.log("Clics directos en carrito/banner:", heroClicks + cartClicks);
+            console.log("Velocidad de scroll (px):", scrollSpeed);
+            console.log("👉 Perfil final asignado:", profile);
+        }
+    </script>
+</body>
+</html>
